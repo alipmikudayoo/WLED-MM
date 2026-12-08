@@ -393,6 +393,54 @@ button {
 	pointer-events: none;
 }
 
+.boot-screen {
+	background: #000;
+	color: #f3f4f6;
+	font-size: 16px;
+	opacity: 1;
+}
+
+.boot-screen-content {
+	display: grid;
+	justify-items: center;
+	gap: 18px;
+}
+
+.boot-window-mark {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 4px;
+	width: 64px;
+	height: 64px;
+	transform: perspective(120px) rotateY(-8deg);
+}
+
+.boot-window-mark span {
+	background: #1683d8;
+}
+
+.boot-spinner {
+	width: 24px;
+	height: 24px;
+	border: 3px solid #34383d;
+	border-top-color: #1683d8;
+	border-radius: 50%;
+	animation: boot-spin 0.9s linear infinite;
+}
+
+.boot-screen-content p {
+	margin: 0;
+	letter-spacing: 0.18em;
+}
+
+@keyframes boot-spin {
+	to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.boot-spinner { animation-duration: 2.5s; }
+}
+
 .staytop, .staybot {
 	display: block;
 	position: -webkit-sticky;

@@ -1,0 +1,66 @@
+/* Lightweight Material 3-inspired skin for WLED's optional /skin.css loader. */
+:root {
+	--m3-primary: #b7c8ff;
+	--m3-on-primary: #142d60;
+	--m3-surface: #191c20;
+	--m3-surface-container: #20242a;
+	--m3-outline: #454a52;
+	--m3-radius: 16px;
+	--m3-pill: 999px;
+}
+
+button,
+input,
+select,
+textarea {
+	border-radius: var(--m3-radius);
+}
+
+button {
+	border: 1px solid var(--m3-outline);
+	transition: filter 120ms ease, transform 120ms ease;
+}
+
+button:hover {
+	filter: brightness(1.12);
+}
+
+button:active {
+	transform: scale(0.98);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="password"],
+select,
+textarea {
+	background-color: var(--m3-surface-container);
+	border: 1px solid var(--m3-outline);
+	color: var(--c-f);
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+	outline: 2px solid var(--m3-primary);
+	outline-offset: 2px;
+}
+
+.boot-screen {
+	background: #000;
+}
+
+.boot-window-mark span {
+	background: var(--m3-primary, #1683d8);
+}
+
+.boot-spinner {
+	border-top-color: var(--m3-primary, #1683d8);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	button {
+		transition: none;
+	}
+}

@@ -22,6 +22,14 @@ More info here: <a href="https://mm.kno.wled.ge/moonmodules/what-is-moonmodules/
 <a href="https://www.paypal.com/donate?business=moonmodules@icloud.com"><img src="https://img.shields.io/badge/send%20me%20a%20small%20gift-paypal-blue.svg" alt="HTML tutorial" style="max-width: 100%;"></a>
 Donations will be used to buy WLED related hardware, software or drinks shared with the contributors of this repo.
 
+## Wemos D1 mini customization
+
+The existing PlatformIO `d1_mini` environment targets ESP8266 boards such as the Wemos D1 mini. The `usermod_v2_four_line_display_ALT` settings include persisted clock enable/format, seconds, position, alignment, and OLED inversion controls.
+
+The optional Material 3-inspired UI skin is in `wled00/data/skin.css`; copy it to the device filesystem root as `/skin.css` and enable the UI's custom CSS option to load it. A duplicate for packaging is kept at `assets/data/skin.css`.
+
+Configure Wi-Fi credentials through the device's local configuration interface. Do not put credentials in this repository or in generic release firmware.
+
 ## License 
 WLED-MM is licensed under the [EUPL-1.2](https://joinup.ec.europa.eu/collection/eupl) or later. 
 The official license text is [available in 23 languages](https://joinup.ec.europa.eu/collection/eupl/eupl-text-eupl-12).
