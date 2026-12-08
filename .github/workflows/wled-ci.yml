@@ -7,5 +7,22 @@ on:
   pull_request:
 
 jobs:
+  focused_tests:
+    name: Focused tooling tests
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm ci
+      - name: Run focused helper tests
+        run: node --test --test-name-pattern=Function tools/cdata-test.js
+
   wled_build:
+    name: ESP8266 firmware build
     uses: ./.github/workflows/build.yml
